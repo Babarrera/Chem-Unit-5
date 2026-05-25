@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 5 Chemistry Master Portal</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/dist/browser/v3/latest/js/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --sidebar-bg: #1e293b;
+            --sidebar-text: #f8fafc;
+            --sidebar-hover: #334155;
+            --sidebar-active: #2563eb;
+            --text-color: #334155;
+            --card-bg: #ffffff;
+            --accent-color: #2563eb;
+            --border-color: #e2e8f0;
+            --tip-bg: #eff6ff;
+            --tip-border: #3b82f6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            display: flex;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Sidebar Navigation */
+        nav {
+            width: 260px;
+            background-color: var(--sidebar-bg);
+            color: var(--sidebar-text);
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            z-index: 100;
+        }
+
+        nav h1 {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            padding-left: 0.5rem;
+            color: #f1f5f9;
+            border-left: 4px solid var(--sidebar-active);
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            padding: 0.75rem 1rem;
+            text-align: left;
+            width: 100%;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 0.375rem;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        nav button:hover {
+            background-color: var(--sidebar-hover);
+            color: var(--sidebar-text);
+        }
+
+        nav button.active {
+            background-color: var(--sidebar-active);
+            color: var(--sidebar-text);
+        }
+
+        /* Main Content Container */
+        main {
+            margin-left: 260px;
+            flex-grow: 1;
+            padding: 3rem;
+            max-width: 1000px;
+        }
+
+        .lesson-section {
+            display: none;
+        }
+
+        .lesson-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography & Components */
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #0f172a;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.35rem;
+            margin: 1.5rem 0 0.75rem 0;
+            color: #1e293b;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            margin: 1rem 0 0.5rem 0;
+            color: #334155;
+        }
+
+        p {
+            margin-bottom: 1.25rem;
+            font-size: 1.05rem;
+        }
+
+        ul, ol {
+            margin-bottom: 1.25rem;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        /* Callout Boxes */
+        .teacher-tip {
+            background-color: var(--tip-bg);
+            border-left: 4px solid var(--tip-border);
+            padding: 1rem 1.25rem;
+            border-radius: 0 0.375rem 0.375rem 0;
+            margin: 1.5rem 0;
+        }
+
+        .teacher-tip p {
+            margin-bottom: 0;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: var(--card-bg);
+            border-radius: 0.375rem;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        th, td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Math Display Styling */
+        .math-block {
+            padding: 1rem;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 0.375rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+        hr {
+            margin: 2rem 0;
+            border: 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            nav {
+                width: 100%;
+                position: relative;
+                padding: 1rem;
+            }
+            nav h1 {
+                margin-bottom: 1rem;
+            }
+            main {
+                margin-left: 0;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h1>Chemistry Portal</h1>
+        <button onclick="showSection('syllabus')" id="btn-syllabus" class="active">Syllabus</button>
+        <button onclick="showSection('lesson1')" id="btn-lesson1">Lesson 1</button>
+        <button onclick="showSection('lesson2')" id="btn-lesson2">Lesson 2</button>
+        <button onclick="showSection('lesson3')" id="btn-lesson3">Lesson 3</button>
+        <button onclick="showSection('lesson4')" id="btn-lesson4">Lesson 4</button>
+    </nav>
+
+    <main>
+        <section id="syllabus" class="lesson-section active">
+            <h2>🗺️ Unit 5 Mastery Syllabus</h2>
+            <p>Here is our customized master syllabus based exactly on your Unit 5 Review packets.</p>
+            
+            <h3>Module 1: Chemical Anatomy (Empirical & Molecular Formulas)</h3>
+            <p><em>Target: Review Station 1 (Pages 321–322)</em></p>
+            <ul>
+                <li><strong>Decoding Structural Diagrams:</strong> How to look at a chemical "skeletal" drawing (like the caffeine or acid molecules on your first page) and count up the exact number of carbons, hydrogens, nitrogens, and oxygens.</li>
+                <li><strong>The Empirical Formula Percent-to-Mass Trick:</strong> Learning the classic rhyme: <em>"Percent to mass, mass to mole, divide by small, multiply 'til whole"</em> to find the simplest ratio of a compound.</li>
+                <li><strong>Scaling Up to Molecular Formulas:</strong> Using the actual molar mass to figure out how many times to multiply your empirical formula to get the real-world molecule.</li>
+            </ul>
+
+            <h3>Module 2: The Balancing Act (Chemical Equations)</h3>
+            <p><em>Target: Review Station 2 (Page 323)</em></p>
+            <ul>
+                <li><strong>The Law of Conservation of Atoms:</strong> Why what goes into a chemical reaction <em>must</em> come out.</li>
+                <li><strong>The Inventory Method:</strong> A foolproof bookkeeping strategy to balance everything from simple methane combustion to monster equations involving potassium permanganate (\(\text{KMnO}_4\)).</li>
+            </ul>
+
+            <h3>Module 3: The Chemistry Recipe (Stoichiometry Levels 1 & 2)</h3>
+            <p><em>Target: Review Stations 3 & 4 (Pages 325–328)</em></p>
+            <ul>
+                <li><strong>The Molar Bridge:</strong> Understanding why moles are the ultimate currency of chemistry and how to convert mole-to-mole using reaction coefficients.</li>
+                <li><strong>The Multi-Step Roadmap:</strong> Converting grams of a starting material into moles, crossing the molar bridge to a new chemical, and converting back to grams (\(Grams \rightarrow Moles \rightarrow Moles \rightarrow Grams\)).</li>
+            </ul>
+
+            <h3>Module 4: Real-World Limits (Stoichiometry Level 4)</h3>
+            <p><em>Target: Review Station 5 (Pages 329–330)</em></p>
+            <ul>
+                <li><strong>The Sandwich Analogy (Limiting Reactants):</strong> Figuring out which ingredient runs out first and cuts off your reaction.</li>
+                <li><strong>Leftovers (Excess Reactants):</strong> Calculating exactly how much unreacted material is sitting at the bottom of the beaker when the reaction stops.</li>
+                <li><strong>Chemical Efficiency (Percent Yield):</strong> Comparing what <em>should</em> have happened on paper (theoretical yield) to what actually happened in the lab (actual yield) using the formula:
+                    $$\text{Percent Yield} = \left( \frac{\text{Actual Yield}}{\text{Theoretical Yield}} \right) \times 100\%$$
+                </li>
+            </ul>
+        </section>
+
+        <section id="lesson1" class="lesson-section">
+            <h2>🧪 Lesson 1: Chemical Anatomy (Empirical & Molecular Formulas)</h2>
+            <p>Welcome to your first official lesson! We are diving straight into <strong>Review Station 1</strong>. By the end of this lesson, you will completely master the difference between empirical and molecular formulas, learn how to count atoms in structural drawings, and know how to use a simple 4-step rhyme to solve any formula calculation your teacher throws at you.</p>
+            
+            <hr>
+            
+            <h3>🧩 Part 1: Molecular vs. Empirical Formulas</h3>
+            <p>Think of a <strong>molecular formula</strong> as the actual, real-world recipe for a specific molecule. It tells you the exact number of atoms packed into that molecule.</p>
+            <p>An <strong>empirical formula</strong> is simply that same recipe, but reduced down to its lowest possible ratio—exactly like reducing a fraction in math class.</p>
+            <p>Here is how they compare:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Compound</th>
+                        <th>Molecular Formula (The Actual Molecule)</th>
+                        <th>Empirical Formula (The Simplest Ratio)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Water</strong></td>
+                        <td>\(\text{H}_2\text{O}\)</td>
+                        <td>\(\text{H}_2\text{O}\) <em>(Already as simple as it gets)</em></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hydrogen Peroxide</strong></td>
+                        <td>\(\text{H}_2\text{O}_2\)</td>
+                        <td>\(\text{HO}\) <em>(Divided both by 2)</em></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Glucose (Sugar)</strong></td>
+                        <td>\(\text{C}_6\text{H}_{12}\text{O}_6\)</td>
+                        <td>\(\text{CH}_2\text{O}\) <em>(Divided all by 6)</em></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Butane (Lighter Fluid)</strong></td>
+                        <td>\(\text{C}_4\text{H}_{10}\)</td>
+                        <td>\(\text{C}_2\text{H}_5\) <em>(Divided both by 2)</em></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="teacher-tip">
+                <p>⚠️ <strong>Teacher's Tip:</strong> Two completely different chemicals can share the exact same empirical formula because they have the same <em>ratio</em> of elements, even though their real-world sizes are totally different!</p>
+            </div>
+
+            <hr>
+
+            <h3>📐 Part 2: The 4-Step Empirical Formula Rhyme</h3>
+            <p>When a test question gives you the percentage of each element in a mystery compound and asks you to find the empirical formula, you use this classic 4-step chemistry rhyme:</p>
+            <blockquote>
+                <p>🎵 <em>Percent to mass,</em><br>
+                🎵 <em>Mass to mole,</em><br>
+                🎵 <em>Divide by small,</em><br>
+                🎵 <em>Multiply 'til whole!</em></p>
+            </blockquote>
+
+            <h4>Example Problem</h4>
+            <p><em>A mystery compound is analyzed and found to contain <strong>\(40.0\%\) Carbon (C)</strong>, <strong>\(6.7\%\) Hydrogen (H)</strong>, and <strong>\(53.3\%\) Oxygen (O)</strong>. What is its empirical formula?</em></p>
+
+            <h4>Step 1: Percent to Mass</h4>
+            <p>Pretend you have a 100-gram sample. This means you literally just erase the percent sign (\(\%\)) and write grams (\(\text{g}\)) instead.</p>
+            <ul>
+                <li>Carbon: \(40.0\text{ g}\)</li>
+                <li>Hydrogen: \(6.7\text{ g}\)</li>
+                <li>Oxygen: \(53.3\text{ g}\)</li>
+            </ul>
+
+            <h4>Step 2: Mass to Mole</h4>
+            <p>Divide each mass by that element's atomic mass from the Periodic Table (\(\text{C} = 12.01\), \(\text{H} = 1.01\), \(\text{O} = 16.00\)).</p>
+            <div class="math-block">
+                $$\text{C: } \frac{40.0\text{ g}}{12.01\text{ g/mol}} = 3.33\text{ moles}$$
+                $$\text{H: } \frac{6.7\text{ g}}{1.01\text{ g/mol}} = 6.63\text{ moles}$$
+                $$\text{O: } \frac{53.3\text{ g}}{16.00\text{ g/mol}} = 3.33\text{ moles}$$
+            </div>
+
+            <h4>Step 3: Divide by Small</h4>
+            <p>Look at your three answers from Step 2 (\(3.33\), \(6.63\), and \(3.33\)). Find the smallest number (\(3.33\)) and divide every single value by it.</p>
+            <div class="math-block">
+                $$\text{C: } \frac{3.33}{3.33} = 1$$
+                $$\text{H: } \frac{6.63}{3.33} \approx 2$$
+                $$\text{O: } \frac{3.33}{3.33} = 1$$
+            </div>
+
+            <h4>Step 4: Multiply 'til Whole</h4>
+            <p>Because our numbers from Step 3 came out to clean, beautiful whole numbers (\(1\), \(2\), and \(1\)), we can skip multiplying! These numbers become the subscripts in your final answer.</p>
+            <ul>
+                <li><strong>Empirical Formula:</strong> \(\text{CH}_2\text{O}\)</li>
+            </ul>
+            <p><em>(Note: If Step 3 ever gives you a decimal ending in \(.5\), you would multiply every number by \(2\) to clear it out. If it ends in \(.33\), you would multiply everything by \(3\).)</em></p>
+
+            <hr>
+
+            <h3>🚀 Part 3: Scaling Up to the Molecular Formula</h3>
+            <p>What if the problem goes one step further and asks for the real <strong>molecular formula</strong>? They will always hand you one extra piece of data: the <strong>Actual Molar Mass</strong> of the whole molecule.</p>
+            <p>To find the molecular formula, use this quick scaling formula:</p>
+            <div class="math-block">
+                $$\text{Scaling Factor} = \frac{\text{Actual Molar Mass (Given in problem)}}{\text{Empirical Formula Mass (Calculated by you)}}$$
+            </div>
+
+            <h4>Example Continuation</h4>
+            <p><em>Using our answer from above (\(\text{CH}_2\text{O}\)), let's say the problem tells you the actual molar mass of the compound is <strong>\(180.18\text{ g/mol}\)</strong>. What is its molecular formula?</em></p>
+            <ol>
+                <li><strong>Find your Empirical Mass:</strong> Add up the mass of \(\text{CH}_2\text{O}\) using your periodic table:<br>
+                \(12.01 + (2 \times 1.01) + 16.00 = 30.03\text{ g/mol}\)</li>
+                <li><strong>Divide them:</strong><br>
+                    $$\frac{180.18\text{ g/mol}}{30.03\text{ g/mol}} = 6$$
+                </li>
+                <li><strong>Multiply your formula:</strong> Multiply every subscript in \(\text{CH}_2\text{O}\) by \(6\).
+                    <ul>
+                        <li><strong>Molecular Formula:</strong> \(\text{C}_6\text{H}_{12}\text{O}_6\)</li>
+                    </ul>
+                </li>
+            </ol>
+        </section>
+
+        <section id="lesson2" class="lesson-section">
+            <h2>🧪 Lesson 2: The Balancing Act (Chemical Equations)</h2>
+            <p>Welcome to <strong>Module 2!</strong> Today we are tackling <strong>Review Station 2</strong>. If you have ever felt like balancing equations is just a frustrating game of trial and error, it’s because no one showed you a systematic way to keep score.</p>
+            <p>By the end of this lesson, you will have a foolproof bookkeeping strategy to balance any equation your teacher throws at you.</p>
+            
+            <hr>
+
+            <h3>⚖️ Part 1: The Golden Rules of Chemical Equations</h3>
+            <p>Before we balance anything, we have to look at the anatomy of a chemical equation.</p>
+            <div class="math-block">
+                $$\text{Reactants (Before the reaction)} \longrightarrow \text{Products (After the reaction)}$$
+            </div>
+            <p>There are two massive rules you must live by:</p>
+            <ol>
+                <li><strong>The Law of Conservation of Mass:</strong> Atoms cannot be created or destroyed. If 4 Carbons go into the reaction, exactly 4 Carbons must come out. They just change who they are partnering with.</li>
+                <li><strong>The Golden Rule: NEVER CHANGE THE SUBSCRIPTS!</strong> Subscripts are the small numbers <em>inside</em> a chemical formula (like the \(_2\) in \(\text{H}_2\text{O}\)). If you change a subscript, you change the chemical identity. (For example, changing \(\text{H}_2\text{O}\) to \(\text{H}_2\text{O}_2\) turns refreshing water into toxic hydrogen peroxide). You can <em>only</em> change the <strong>Coefficients</strong>—the big numbers you place <em>in front</em> of the molecules.</li>
+            </ol>
+
+            <hr>
+
+            <h3>📊 Part 2: The Inventory Method</h3>
+            <p>The easiest way to balance an equation without losing your mind is to treat it like a bank ledger. Let's walk through an example step-by-step: the combustion of propane.</p>
+            
+            <h4>Unbalanced Equation:</h4>
+            <div class="math-block">
+                $$\text{C}_3\text{H}_8 + \text{O}_2 \longrightarrow \text{CO}_2 + \text{H}_2\text{O}$$
+            </div>
+
+            <h4>Step 1: Draw your line and take inventory</h4>
+            <p>Draw a vertical line right down from the arrow to split your page into <strong>Reactants</strong> (Left) and <strong>Products</strong> (Right). List the elements down the center and count your starting atoms.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Reactants (Left)</th>
+                        <th>Element</th>
+                        <th>Products (Right)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>3</strong></td>
+                        <td><strong>C</strong></td>
+                        <td><strong>1</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>8</strong></td>
+                        <td><strong>H</strong></td>
+                        <td><strong>2</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>2</strong></td>
+                        <td><strong>O</strong></td>
+                        <td><strong>3</strong> <em>(2 from \(\text{CO}_2\) + 1 from \(\text{H}_2\text{O}\))</em></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><em>As you can see, nothing matches. This equation is completely unbalanced.</em></p>
+
+            <h4>Step 2: Fix Carbon (C)</h4>
+            <p>We have 3 Carbons on the left, but only 1 on the right. Let's put a coefficient of <strong>3</strong> in front of \(\text{CO}_2\) on the right side.</p>
+            <p>⚠️ <strong>Note:</strong> This 3 multiplies <em>everything</em> in that molecule! It gives us 3 Carbons, but it also changes our Oxygen count.</p>
+            <p>Update your ledger:</p>
+            <div class="math-block">
+                $$\text{C}_3\text{H}_8 + \text{O}_2 \longrightarrow \mathbf{3}\text{CO}_2 + \text{H}_2\text{O}$$
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Reactants (Left)</th>
+                        <th>Element</th>
+                        <th>Products (Right)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>3</td>
+                        <td><strong>C</strong></td>
+                        <td><del>1</del> <strong>3</strong> ✅ <em>Balanced!</em></td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td><strong>H</strong></td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><strong>O</strong></td>
+                        <td><del>3</del> <strong>7</strong> <em>(3 × 2 = 6, plus 1 from \(\text{H}_2\text{O}\))</em></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Step 3: Fix Hydrogen (H)</h4>
+            <p>We have 8 Hydrogens on the left, but only 2 on the right. Let's put a coefficient of <strong>4</strong> in front of \(\text{H}_2\text{O}\) on the right side (because \(4 \times 2 = 8\)).</p>
+            <p>Update your ledger:</p>
+            <div class="math-block">
+                $$\text{C}_3\text{H}_8 + \text{O}_2 \longrightarrow \mathbf{3}\text{CO}_2 + \mathbf{4}\text{H}_2\text{O}$$
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Reactants (Left)</th>
+                        <th>Element</th>
+                        <th>Products (Right)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>3</td>
+                        <td><strong>C</strong></td>
+                        <td>3 ✅ <em>Balanced!</em></td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td><strong>H</strong></td>
+                        <td><del>2</del> <strong>8</strong> ✅ <em>Balanced!</em></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><strong>O</strong></td>
+                        <td><del>7</del> <strong>10</strong> <em>(6 from \(3\text{CO}_2\) + 4 from \(4\text{H}_2\text{O}\))</em></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Step 4: Fix Oxygen (O)</h4>
+            <p>Our Carbons and Hydrogens are perfect, but now our Oxygens are messed up. We have 2 on the left and 10 on the right. Let's put a coefficient of <strong>5</strong> in front of \(\text{O}_2\) on the left side (because \(5 \times 2 = 10\)).</p>
+            <p>Update your final ledger:</p>
+            <div class="math-block">
+                $$\text{C}_3\text{H}_8 + \mathbf{5}\text{O}_2 \longrightarrow \mathbf{3}\text{CO}_2 + \mathbf{4}\text{H}_2\text{O}$$
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Reactants (Left)</th>
+                        <th>Element</th>
+                        <th>Products (Right)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>3</td>
+                        <td><strong>C</strong></td>
+                        <td>3 ✅ <em>Balanced!</em></td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td><strong>H</strong></td>
+                        <td>8 ✅ <em>Balanced!</em></td>
+                    </tr>
+                    <tr>
+                        <td><del>2</del> <strong>10</strong></td>
+                        <td><strong>O</strong></td>
+                        <td>10 ✅ <em>Balanced!</em></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>Everything matches perfectly. The fully balanced equation is:</p>
+            <div class="math-block">
+                $$\text{C}_3\text{H}_8 + 5\text{O}_2 \longrightarrow 3\text{CO}_2 + 4\text{H}_2\text{O}$$
+            </div>
+
+            <hr>
+
+            <h3>💡 Pro-Tips for Advanced Equations</h3>
+            <p>When your teacher gives you tougher problems on your review sheet, use these two cheat codes:</p>
+            <ul>
+                <li><strong>The Polyatomic Shortcut:</strong> If you see a cluster of atoms that stays exactly the same on both sides—like Sulfate (\(\text{SO}_4^{2-}\)) or Nitrate (\(\text{NO}_3^-\))—don't break them up into separate S, O, and N atoms. Count them as a single unit in your ledger! It saves massive amounts of time.</li>
+                <li><strong>The "Save Elementals for Last" Rule:</strong> If an element appears all by itself anywhere in the equation (like \(\text{O}_2\), \(\text{H}_2\), or \(\text{Fe}\)), always leave it for the absolute end. Balancing it won't mess up any other elements you've already fixed.</li>
+            </ul>
+        </section>
+
+        <section id="lesson3" class="lesson-section">
+            <h2>🧪 Lesson 3: The Chemistry Recipe (Stoichiometry)</h2>
+            <p>Welcome to <strong>Module 3!</strong> Today we are diving into <strong>Review Stations 3 & 4</strong>.</p>
+            <p>"Stoichiometry" is a scary-sounding Greek word, but it translates to something incredibly simple: <strong>using a chemical recipe.</strong> Just like a baking recipe tells you how many cups of flour you need to make a dozen cookies, a balanced chemical equation tells you exactly how many moles of reactants you need to make a specific amount of product.</p>
+            
+            <hr>
+
+            <h3>🍞 Part 1: The Sandwich Analogy & The Molar Bridge</h3>
+            <p>Imagine your favorite sandwich recipe:</p>
+            <div class="math-block">
+                $$2\text{ Slices of Bread} + 1\text{ Slice of Cheese} \longrightarrow 1\text{ Sandwich}$$
+            </div>
+            <p>If you want to make 5 sandwiches, you instinctively know you need 10 slices of bread. You just multiplied the recipe.</p>
+            <p>Chemical equations work the exact same way using <strong>coefficients</strong> (the big numbers in front):</p>
+            <div class="math-block">
+                $$\text{N}_2 + 3\text{H}_2 \longrightarrow 2\text{NH}_3$$
+            </div>
+            <p>This recipe tells us that <strong>1 mole</strong> of \(\text{N}_2\) reacts with <strong>3 moles</strong> of \(\text{H}_2\) to yield <strong>2 moles</strong> of \(\text{NH}_3\).</p>
+            
+            <div class="teacher-tip">
+                <p>⚠️ <strong>The Golden Rule of Stoichiometry:</strong> You <strong>cannot</strong> compare grams directly! An atom of Nitrogen weighs much more than an atom of Hydrogen. Comparing grams of chemicals is like trying to compare 5 pounds of bricks to 5 pounds of feathers—the individual counts don't match. To cross from one chemical to another, you <em>must</em> use the <strong>Molar Bridge</strong>.</p>
+            </div>
+
+            <hr>
+
+            <h3>🗺️ Part 2: The Multi-Step Roadmap</h3>
+            <p>To convert grams of one chemical into grams of another chemical, you will always follow this exact 3-step master map:</p>
+            <ol>
+                <li><strong>Step 1:</strong> Convert <strong>Grams of A</strong> into <strong>Moles of A</strong> <em>(using the molar mass from the Periodic Table)</em>.</li>
+                <li><strong>Step 2:</strong> Cross the <strong>Molar Bridge</strong> to turn <strong>Moles of A</strong> into <strong>Moles of B</strong> <em>(using the coefficients from your balanced equation)</em>.</li>
+                <li><strong>Step 3:</strong> Convert <strong>Moles of B</strong> back into <strong>Grams of B</strong> <em>(using the molar mass of your new chemical)</em>.</li>
+            </ol>
+
+            <hr>
+
+            <h3>✍️ Part 3: Step-by-Step Guided Example</h3>
+            <p>Let's solve a classic exam problem together using our roadmap.</p>
+            
+            <h4>The Problem</h4>
+            <p><em>Using the balanced equation \(\text{N}_2 + 3\text{H}_2 \longrightarrow 2\text{NH}_3\), how many grams of Ammonia (\(\text{NH}_3\)) can be produced from <strong>\(50.0\text{ g}\)</strong> of Nitrogen gas (\(\text{N}_2\))?</em></p>
+
+            <h4>Step 1: Grams of \(\text{N}_2 \longrightarrow\) Moles of \(\text{N}_2\)</h4>
+            <p>First, we look up Nitrogen on the periodic table. \(\text{N} = 14.01\text{ g/mol}\), so a molecule of \(\text{N}_2\) weighs \(28.02\text{ g/mol}\).</p>
+            <div class="math-block">
+                $$50.0\text{ g N}_2 \times \frac{1\text{ mole N}_2}{28.02\text{ g N}_2} = 1.78\text{ moles of N}_2$$
+            </div>
+
+            <h4>Step 2: Moles of \(\text{N}_2 \longrightarrow\) Moles of \(\text{NH}_3\) (The Molar Bridge)</h4>
+            <p>Now look at the big numbers in front of the molecules in our balanced equation. There is an invisible \(1\) in front of \(\text{N}_2\) and a \(2\) in front of \(\text{NH}_3\). We set up a fraction to cancel out \(\text{N}_2\):</p>
+            <div class="math-block">
+                $$1.78\text{ moles N}_2 \times \frac{2\text{ moles NH}_3}{1\text{ mole N}_2} = 3.56\text{ moles of NH}_3$$
+            </div>
+
+            <h4>Step 3: Moles of \(\text{NH}_3 \longrightarrow\) Grams of \(\text{NH}_3\)</h4>
+            <p>Finally, we convert our moles of Ammonia back into real-world grams. First, calculate the molar mass of \(\text{NH}_3\): \(14.01 + (3 \times 1.01) = 17.04\text{ g/mol}\).</p>
+            <div class="math-block">
+                $$3.56\text{ moles NH}_3 \times \frac{17.04\text{ g NH}_3}{1\text{ mole NH}_3} = 60.7\text{ g of NH}_3$$
+            </div>
+
+            <h4>The Final Grid View (Dimensional Analysis)</h4>
+            <p>Your teacher likely prefers to see this written out as one long, beautiful math train. Here is how it looks all chained together:</p>
+            <div class="math-block">
+                $$\text{50.0 g N}_2 \times \frac{1\text{ mole N}_2}{28.02\text{ g N}_2} \times \frac{2\text{ moles NH}_3}{1\text{ mole N}_2} \times \frac{17.04\text{ g NH}_3}{1\text{ mole NH}_3} = 60.7\text{ g NH}_3$$
+            </div>
+            
+            <div class="teacher-tip">
+                <p>💡 <strong>Scannability Trick:</strong> Notice how every unit on top has a matching partner on the bottom of the next fraction? Grams of \(\text{N}_2\) cancels grams of \(\text{N}_2\). Moles of \(\text{N}_2\) cancels moles of \(\text{N}_2\). Moles of \(\text{NH}_3\) cancels moles of \(\text{NH}_3\). You are left with only <strong>Grams of \(\text{NH}_3\)</strong>! If your units don't cancel cleanly like this, you flipped a fraction upside down.</p>
+            </div>
+        </section>
+
+        <section id="lesson4" class="lesson-section">
+            <h2>🧪 Lesson 4: Real-World Limits (Limiting Reactants & Percent Yield)</h2>
+            <p>Welcome to <strong>Module 4!</strong> Today we are conquering <strong>Review Station 5</strong>. This is usually considered the hardest topic in Unit 5, but only because it brings together everything we've learned so far: balancing equations, molar masses, and stoichiometry.</p>
+            <p>If you can follow a recipe when cooking in the kitchen, you can master this concept right now.</p>
+            
+            <hr>
+
+            <h3>🥪 Part 1: The Kitchen Analogy</h3>
+            <p>Imagine you are making grilled cheese sandwiches. Your recipe is simple:</p>
+            <div class="math-block">
+                $$2\text{ Slices of Bread} + 1\text{ Slice of Cheese} \longrightarrow 1\text{ Sandwich}$$
+            </div>
+            <p>You open your pantry and find:</p>
+            <ul>
+                <li><strong>10 slices of bread</strong></li>
+                <li><strong>3 slices of cheese</strong></li>
+            </ul>
+            <p>How many complete sandwiches can you make? Even though you have a ton of bread, you can only make <strong>3 sandwiches</strong> because you run out of cheese first.</p>
+            <p>In chemistry terms, we give special names to these components:</p>
+            <ul>
+                <li><strong>Limiting Reactant (The Cheese):</strong> The ingredient that runs out first. It completely controls when the reaction stops and dictates the maximum amount of product you can make.</li>
+                <li><strong>Excess Reactant (The Bread):</strong> The ingredient you have too much of. There will be leftovers sitting in the beaker when the reaction is finished.</li>
+                <li><strong>Theoretical Yield (3 Sandwiches):</strong> The maximum amount of product you could <em>perfectly</em> make on paper based on your limiting reactant.</li>
+            </ul>
+
+            <hr>
+
+            <h3>🗺️ Part 2: The Two-Train Test Strategy</h3>
+            <p>On a test, how do you know if a question is a limiting reactant problem? <strong>The teacher will give you starting amounts for BOTH reactants.</strong> When you see two starting numbers, you must run a "two-train stoichiometry test" to see which reactant makes less product.</p>
+            <h4>The 3-Step Strategy:</h4>
+            <ol>
+                <li><strong>Run Stoichiometry Train #1:</strong> Convert the first reactant's mass into grams of your product.</li>
+                <li><strong>Run Stoichiometry Train #2:</strong> Convert the second reactant's mass into grams of the <em>same</em> product.</li>
+                <li><strong>Compare the Tracks:</strong>
+                    <ul>
+                        <li>The <strong>smaller answer</strong> is your official <strong>Theoretical Yield</strong>.</li>
+                        <li>The starting chemical that gave you that smaller answer is your <strong>Limiting Reactant</strong>.</li>
+                        <li>The other starting chemical is your <strong>Excess Reactant</strong>.</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <hr>
+
+            <h3>✍️ Part 3: Step-by-Step Guided Example</h3>
+            <p>Let's look at the formation of water from oxygen and hydrogen gas:</p>
+            <div class="math-block">
+                $$2\text{H}_2 + \text{O}_2 \longrightarrow 2\text{H}_2\text{O}$$
+            </div>
+            <p><strong>The Problem:</strong> <em>If you start with <strong>\(10.0\text{ g}\) of \(\text{H}_2\)</strong> and <strong>\(64.0\text{ g}\) of \(\text{O}_2\)</strong>, what is the limiting reactant and what is the theoretical yield of water (\(\text{H}_2\text{O}\))?</em></p>
+
+            <h4>Train #1: Using \(10.0\text{ g}\) of \(\text{H}_2\)</h4>
+            <p>Let's find out how much water our Hydrogen can make using our 3-step roadmap from Lesson 3:</p>
+            <div class="math-block">
+                $$\text{10.0 g H}_2 \times \frac{1\text{ mole H}_2}{2.02\text{ g H}_2} \times \frac{2\text{ moles H}_2\text{O}}{2\text{ moles H}_2} \times \frac{18.02\text{ g H}_2\text{O}}{1\text{ mole H}_2\text{O}} = \mathbf{89.2\text{ g H}_2\text{O}}$$
+            </div>
+
+            <h4>Train #2: Using \(64.0\text{ g}\) of \(\text{O}_2\)</h4>
+            <p>Now let's find out how much water our Oxygen can make:</p>
+            <div class="math-block">
+                $$\text{64.0 g O}_2 \times \frac{1\text{ mole O}_2}{32.00\text{ g O}_2} \times \frac{2\text{ moles H}_2\text{O}}{1\text{ mole O}_2} \times \frac{18.02\text{ g H}_2\text{O}}{1\text{ mole H}_2\text{O}} = \mathbf{72.1\text{ g H}_2\text{O}}$$
+            </div>
+
+            <h4>The Verdict:</h4>
+            <p>Compare your two final answers: \(89.2\text{ g}\) vs. \(72.1\text{ g}\).</p>
+            <ul>
+                <li><strong>Theoretical Yield:</strong> <strong>\(72.1\text{ g of H}_2\text{O}\)</strong> <em>(Always select the lower amount!)</em></li>
+                <li><strong>Limiting Reactant:</strong> <strong>\(\text{O}_2\)</strong> <em>(Because it ran out first and forced the reaction to stop at \(72.1\text{ g}\))</em></li>
+                <li><strong>Excess Reactant:</strong> <strong>\(\text{H}_2\)</strong> <em>(Because we had enough of it to make up to \(89.2\text{ g}\), leaving us with leftovers)</em></li>
+            </ul>
+
+            <hr>
+
+            <h3>🧪 Part 4: Percent Yield (Lab Reality Check)</h3>
+            <p>Everything we calculated above is what happens in a perfect world on paper. But in a real laboratory chemistry class, things happen: chemicals stick to the sides of beakers, you spill a drop during filtration, or the reaction doesn't finish completely.</p>
+            <p>The amount you <em>actually</em> weigh on a digital balance in the real lab is called the <strong>Actual Yield</strong>.</p>
+            <p>To find out how efficient you were, teachers use the <strong>Percent Yield</strong> formula:</p>
+            <div class="math-block">
+                $$\text{Percent Yield} = \left( \frac{\text{Actual Yield}}{\text{Theoretical Yield}} \right) \times 100\%$$
+            </div>
+
+            <h4>Example Wrap-up</h4>
+            <p><em>Let's say you did the water experiment above in the lab. On paper, you calculated you should get <strong>\(72.1\text{ g}\)</strong> (Theoretical Yield). But when you weighed your final beaker, you only collected <strong>\(65.0\text{ g}\)</strong> of water (Actual Yield). What is your percent yield?</em></p>
+            <div class="math-block">
+                $$\text{Percent Yield} = \left( \frac{65.0\text{ g}}{72.1\text{ g}} \right) \times 100\% = \mathbf{90.2\%}$$
+            </div>
+            <p>You successfully gathered \(90.2\%\) of the water that was theoretically possible!</p>
+        </section>
+    </main>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.lesson-section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('nav button');
+            buttons.forEach(button => button.classList.remove('active'));
+
+            // Show target section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Set current button to active
+            document.getElementById('btn-' + sectionId).classList.add('active');
+            
+            // Scroll to top of the content area
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
